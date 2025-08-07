@@ -10,7 +10,8 @@
 
 <div class="container mx-auto p-4">
     <h2 class="text-2xl font-bold mb-4">Category CRUD with AJAX</h2>
-    <button onclick="openCreateForm()" class="mb-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+
+    <button onclick="openCreateForm()" class="mb-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
         + Add Category
     </button>
 

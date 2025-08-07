@@ -4,8 +4,14 @@ $(document).ready(function () {
     table = $('#categoryTable').DataTable({
         ajax: '/categories/list',
         columns: [
-            { data: 'id' },
-            { data: 'name' },
+            {
+                data: null,
+                render: function (data, type, row, meta) {
+                    return meta.row + 1;
+                },
+                title: 'Number'
+            },
+            { data: 'name', title: 'Name' },
             {
                 data: null,
                 render: function (data) {
@@ -13,7 +19,10 @@ $(document).ready(function () {
                         <button onclick="editCategory(${data.id})">Edit</button>
                         <button onclick="deleteCategory(${data.id})">Delete</button>
                     `;
-                }
+                },
+                orderable: false,
+                searchable: false,
+                title: 'Actions'
             }
         ]
     });

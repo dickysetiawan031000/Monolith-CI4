@@ -26,11 +26,17 @@ $routes->group('categories', function ($routes) {
     $routes->delete('delete/(:num)', 'CategoryController::delete/$1');
 });
 
-$routes->get('/products', 'ProductController::index');
-$routes->get('/products/create', 'ProductController::create');
-$routes->post('/products/store', 'ProductController::store');
-$routes->get('/products/edit/(:num)', 'ProductController::edit/$1');
-$routes->post('/products/update/(:num)', 'ProductController::update/$1');
-$routes->get('/products/delete/(:num)', 'ProductController::delete/$1');
+$routes->group('products', function ($routes) {
+    $routes->get('/', 'ProductController::index');
+    $routes->get('list', 'ProductController::list'); // jika perlu datatable ajax
+    $routes->get('create', 'ProductController::create');
+    $routes->post('store', 'ProductController::store');
+    $routes->get('edit/(:num)', 'ProductController::edit/$1');
+    $routes->post('update/(:num)', 'ProductController::update/$1');
+    $routes->delete('delete/(:num)', 'ProductController::delete/$1');
+    $routes->get('products/list', 'ProductController::list');
+});
+
+
 
 

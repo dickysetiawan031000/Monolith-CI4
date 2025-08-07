@@ -1,76 +1,87 @@
 <?php
 
 namespace App\Controllers;
-
-use App\Models\ProductModel;
 use App\Models\CategoryModel;
-use CodeIgniter\Controller;
+use App\Models\ProductModel;
 
-class ProductController extends Controller
+class ProductController extends BaseController
 {
-    protected $productModel;
-    protected $categoryModel;
-
-    public function __construct()
-    {
-        $this->productModel = new ProductModel();
-        $this->categoryModel = new CategoryModel();
-    }
-
     public function index()
     {
-        $products = $this->productModel->select('products.*, categories.name as category_name')
+        $productModel = new ProductModel();
+        $categoryModel = new CategoryModel();
+
+        $products = $productModel->select('products.*, categories.name AS category_name')
             ->join('categories', 'categories.id = products.category_id')
             ->findAll();
 
-        return view('products/index', ['products' => $products]);
+        $categories = $categoryModel->findAll();
+
+        return view('products/index', [
+            'products' => $products,
+            'categories' => $categories,
+        ]);
     }
+
+    public function list()
+    {
+        $productModel = new ProductModel();
+
+        $products = $productModel->select('products.*, categories.name AS category_name')
+            ->join('categories', 'categories.id = products.category_id')
+            ->findAll();
+
+        return $this->response->setJSON(['data' => $products]);
+    }
+
 
     public function create()
     {
-        $categories = $this->categoryModel->findAll();
+        $categoryModel = new CategoryModel();
+        $categories = $categoryModel->findAll();
+
         return view('products/create', ['categories' => $categories]);
     }
 
     public function store()
     {
-        $data = $this->request->getPost();
-
-        $this->productModel->insert([
-            'name'        => $data['name'],
-            'price'       => $data['price'],
-            'stock'       => $data['stock'],
-            'category_id' => $data['category_id'],
-        ]);
+        $model = new ProductModel();
+        $model->insert($this->request->getPost());
 
         return redirect()->to('/products');
     }
 
     public function edit($id)
     {
-        $product = $this->productModel->find($id);
-        $categories = $this->categoryModel->findAll();
+        $model = new ProductModel();
+        $product = $model->find($id);
 
-        return view('products/edit', ['product' => $product, 'categories' => $categories]);
+        if (!$product) {
+            return $this->response->setJSON([
+                'status' => false,
+                'message' => 'Product not found'
+            ]);
+        }
+
+        return $this->response->setJSON($product);
     }
 
     public function update($id)
     {
-        $data = $this->request->getPost();
-
-        $this->productModel->update($id, [
-            'name'        => $data['name'],
-            'price'       => $data['price'],
-            'stock'       => $data['stock'],
-            'category_id' => $data['category_id'],
-        ]);
+        $model = new ProductModel();
+        $model->update($id, $this->request->getPost());
 
         return redirect()->to('/products');
     }
 
     public function delete($id)
     {
-        $this->productModel->delete($id);
-        return redirect()->to('/products');
+        $model = new ProductModel();
+        $deleted = $model->delete($id);
+
+        return $this->response->setJSON([
+            'status' => $deleted,
+            'message' => $deleted ? 'Product deleted successfully' : 'Failed to delete product'
+        ]);
     }
 }

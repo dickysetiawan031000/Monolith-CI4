@@ -7,12 +7,13 @@
             <div>
                 <label for="categoryName" class="block text-sm font-medium text-gray-700">Name</label>
                 <input type="text" name="name" id="categoryName"
-                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                              focus:outline-none focus:ring focus:ring-green-500 focus:border-green-500"
                        placeholder="Enter category name">
             </div>
 
             <div class="flex justify-end space-x-2">
-                <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+                <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
                     Save
                 </button>
                 <button type="button" onclick="closeForm()" class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">
